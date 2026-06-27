@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroShield | Heavy Vehicle Dust Abatement Dashboard (Raipur-Bhilai NH53)</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="brand-section">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wind-profile"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>AEROSHIELD</h1>
+                    <p class="subtitle">Industrial Vehicle Dust Abatement System</p>
+                </div>
+            </div>
+            <div class="location-ticker">
+                <div class="ticker-item">
+                    <span class="label">CORRIDOR:</span>
+                    <span class="value">Raipur-Bhilai NH53</span>
+                </div>
+                <div class="ticker-item animate-flicker">
+                    <span class="label">DAILY HEAVY TRAFFIC:</span>
+                    <span class="value">~15,200 trucks</span>
+                </div>
+                <div class="ticker-item live-pulse">
+                    <span class="status-dot"></span>
+                    <span class="label">AMBIENT PM10:</span>
+                    <span class="value critical">185 µg/m³ (Unhealthy)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Column: The Painpoint & Baseline Metrics -->
+            <section class="dashboard-panel painpoint-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-triangle-exclamation icon-warning"></i>
+                    <h2>Raipur-Bhilai Painpoint (No Intervention)</h2>
+                </div>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-card danger">
+                        <div class="kpi-icon"><i class="fa-solid fa-cloud-showers-water"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-dust-loss">270,000</span>
+                            <span class="kpi-unit">Tons / Year</span>
+                            <span class="kpi-label">Fugitive Dust Dispersed</span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card danger">
+                        <div class="kpi-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value">0.80</span>
+                            <span class="kpi-unit">% Cargo Weight</span>
+                            <span class="kpi-label">Average Loss per 100km</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card danger">
+                        <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value">600K+</span>
+                            <span class="kpi-unit">Commuters / Daily</span>
+                            <span class="kpi-label">High PM2.5/10 Exposure</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card danger">
+                        <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value">+18</span>
+                            <span class="kpi-unit">% Travel Time</span>
+                            <span class="kpi-label">Dust-induced Traffic Delays</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section info-block">
+                    <h3>The Commuter Wake Hazard</h3>
+                    <p>Heavy bulk tippers carrying coal, slag, and iron ore generate a high-velocity low-pressure wake behind them. This aerodynamic pocket pulls fine particulate matter (PM10/PM2.5) upwards, keeping dust suspended at breathing levels (1.2m - 1.8m) for kilometers, severely affecting two-wheeler commuters on NH53.</p>
+                </div>
+
+                <div class="panel-section comparison-section">
+                    <h3>Dust Dispersion Profile (Rear Exhaust Stream)</h3>
+                    <div class="chart-container" id="dispersion-chart">
+                        <!-- Custom SVG Chart will be rendered here by app.js -->
+                    </div>
+                    <div class="chart-legend">
+                        <span class="legend-item baseline"><span class="color-box"></span> Baseline (Open Truck)</span>
+                        <span class="legend-item optimized"><span class="color-box"></span> AeroShield Optimized</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Column: Interactive 2D Truck Schematic & Hotspots -->
+            <section class="dashboard-panel schematic-panel">
+                <div class="panel-header" style="justify-content: space-between; align-items: center; display: flex; width: 100%;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <i class="fa-solid fa-screwdriver-wrench icon-primary"></i>
+                        <h2>AeroShield System Upgrades & Materials</h2>
+                    </div>
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" id="btn-blueprint">
+                            <i class="fa-solid fa-microchip"></i> Blueprint
+                        </button>
+                        <button class="toggle-btn" id="btn-3d">
+                            <i class="fa-solid fa-cube"></i> 3D Concept
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="schematic-viewport">
+                    <div class="schematic-canvas">
+                        <!-- Detailed custom SVG blueprint of a cargo truck with hotspot markers -->
+                        <svg viewBox="0 0 800 420" class="truck-blueprint" id="truck-svg">
+                            <!-- Background Grid -->
+                            <defs>
+                                <pattern id="blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0, 242, 254, 0.05)" stroke-width="1"/>
+                                </pattern>
+                                <radialGradient id="hotspot-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#blueprint-grid)" />
+                            
+                            <!-- Road Indicator Line -->
+                            <line x1="50" y1="360" x2="750" y2="360" stroke="rgba(0, 242, 254, 0.3)" stroke-width="2" stroke-dasharray="8,4" />
+                            
+                            <!-- Truck Vector Art (Stylized Blueprint style) -->
+                            <g id="truck-chassis" stroke="#00f2fe" stroke-width="2" fill="none" opacity="0.85">
+                                <!-- Cabin -->
+                                <path d="M 80 320 L 80 180 L 160 180 L 220 230 L 220 320 Z" class="truck-part" />
+                                <rect x="95" y="195" width="50" height="50" rx="5" class="truck-part" />
+                                <path d="M 160 195 L 205 230 L 160 230 Z" class="truck-part" />
+                                
+                                <!-- Wheel Arches and Wheels -->
+                                <circle cx="150" cy="320" r="35" class="truck-wheel" fill="#0b132b" stroke="#00f2fe" stroke-width="3" />
+                                <circle cx="150" cy="320" r="12" class="truck-wheel-hub" fill="none" stroke="#00f2fe" stroke-width="2" />
+                                
+                                <circle cx="420" cy="320" r="35" class="truck-wheel" fill="#0b132b" stroke="#00f2fe" stroke-width="3" />
+                                <circle cx="420" cy="320" r="12" class="truck-wheel-hub" fill="none" stroke="#00f2fe" stroke-width="2" />
+                                
+                                <circle cx="500" cy="320" r="35" class="truck-wheel" fill="#0b132b" stroke="#00f2fe" stroke-width="3" />
+                                <circle cx="500" cy="320" r="12" class="truck-wheel-hub" fill="none" stroke="#00f2fe" stroke-width="2" />
+                                
+                                <circle cx="580" cy="320" r="35" class="truck-wheel" fill="#0b132b" stroke="#00f2fe" stroke-width="3" />
+                                <circle cx="580" cy="320" r="12" class="truck-wheel-hub" fill="none" stroke="#00f2fe" stroke-width="2" />
+                                
+                                <!-- Cargo Tipper Body -->
+                                <path d="M 240 160 L 610 160 L 610 300 L 240 300 Z" class="truck-body" stroke="#00f2fe" stroke-width="2.5" />
+                                <!-- Connecting joints -->
+                                <rect x="220" y="280" width="20" height="20" stroke="#00f2fe" />
+                                <line x1="220" y1="310" x2="240" y2="310" stroke="#00f2fe" />
+                            </g>
+
+                            <!-- Upgrade Visual Overlays (Rendered conditionally via class toggle) -->
+                            <!-- Module 1: Automated Smart Tarpaulin -->
+                            <g id="visual-cover" class="upgrade-overlay" opacity="0.1" stroke="#4facfe" stroke-width="2" fill="rgba(79,172,254,0.1)">
+                                <rect x="240" y="152" width="370" height="8" rx="2" />
+                                <path d="M 235 148 L 245 148 L 245 160 L 235 160 Z" fill="#00f2fe" stroke="none" /> <!-- Roll-up drum -->
+                            </g>
+
+                            <!-- Module 2: EPDM Tailgate Gasket -->
+                            <g id="visual-gasket" class="upgrade-overlay" opacity="0.1">
+                                <line x1="610" y1="160" x2="610" y2="300" stroke="#4facfe" stroke-width="6" stroke-linecap="round" />
+                                <path d="M 607 295 L 613 305 M 607 165 L 613 155" stroke="#00f2fe" stroke-width="2" />
+                            </g>
+
+                            <!-- Module 3: Rear ESP Mesh -->
+                            <g id="visual-esp" class="upgrade-overlay" opacity="0.1">
+                                <rect x="618" y="190" width="12" height="80" rx="3" fill="rgba(79, 172, 254, 0.3)" stroke="#4facfe" stroke-width="1.5" />
+                                <line x1="621" y1="195" x2="621" y2="265" stroke="#00f2fe" stroke-width="1" />
+                                <line x1="624" y1="195" x2="624" y2="265" stroke="#00f2fe" stroke-width="1" />
+                                <line x1="627" y1="195" x2="627" y2="265" stroke="#00f2fe" stroke-width="1" />
+                            </g>
+
+                            <!-- Module 4: Aerodynamic Fairings -->
+                            <g id="visual-aerodynamics" class="upgrade-overlay" opacity="0.1">
+                                <!-- Boat Tail extensions -->
+                                <path d="M 610 160 L 665 190 L 665 270 L 610 300 Z" fill="rgba(79, 172, 254, 0.2)" stroke="#4facfe" stroke-width="2" />
+                                <!-- Airflow Streamlines -->
+                                <path d="M 675 140 Q 715 160 765 165" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.7"/>
+                                <path d="M 675 320 Q 715 300 765 295" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.7"/>
+                            </g>
+
+                            <!-- Hotspots / Interactive Pulsing Rings -->
+                            <!-- Hotspot 1: Smart Cover (Top Cargo) -->
+                            <g class="hotspot" id="hotspot-cover" data-module="cover" transform="translate(425, 160)">
+                                <circle cx="0" cy="0" r="22" fill="url(#hotspot-glow)" class="glow-ring" />
+                                <circle cx="0" cy="0" r="10" fill="#00f2fe" stroke="#fff" stroke-width="2" class="core-point" />
+                                <text y="-18" text-anchor="middle" class="hotspot-text">TOP COVER</text>
+                            </g>
+
+                            <!-- Hotspot 2: Tailgate Gasket (Right/Tail Joint) -->
+                            <g class="hotspot" id="hotspot-gasket" data-module="gasket" transform="translate(610, 290)">
+                                <circle cx="0" cy="0" r="22" fill="url(#hotspot-glow)" class="glow-ring" />
+                                <circle cx="0" cy="0" r="10" fill="#00f2fe" stroke="#fff" stroke-width="2" class="core-point" />
+                                <text x="18" y="4" text-anchor="start" class="hotspot-text">EPDM SEAL</text>
+                            </g>
+
+                            <!-- Hotspot 3: ESP Collector (Exhaust Outlet) -->
+                            <g class="hotspot" id="hotspot-esp" data-module="esp" transform="translate(624, 230)">
+                                <circle cx="0" cy="0" r="22" fill="url(#hotspot-glow)" class="glow-ring" />
+                                <circle cx="0" cy="0" r="10" fill="#00f2fe" stroke="#fff" stroke-width="2" class="core-point" />
+                                <text x="18" y="4" text-anchor="start" class="hotspot-text">ESP FILTER</text>
+                            </g>
+
+                            <!-- Hotspot 4: Aero Fairings (Tail Extension) -->
+                            <g class="hotspot" id="hotspot-aerodynamics" data-module="aerodynamics" transform="translate(650, 180)">
+                                <circle cx="0" cy="0" r="22" fill="url(#hotspot-glow)" class="glow-ring" />
+                                <circle cx="0" cy="0" r="10" fill="#00f2fe" stroke="#fff" stroke-width="2" class="core-point" />
+                                <text y="-18" text-anchor="middle" class="hotspot-text">AERO FAIRING</text>
+                            </g>
+                        </svg>
+                        
+                        <!-- Instruction overlay -->
+                        <div class="blueprint-instruction">
+                            <i class="fa-solid fa-circle-nodes"></i> Click glowing hotspots to view component details
+                        </div>
+                        
+                        <!-- AI 3D Concept View (rendered via toggle) -->
+                        <div class="truck-image-container" id="truck-image-view" style="display: none; width: 100%; height: 100%; justify-content: center; align-items: center; padding: 10px;">
+                            <img src="retrofitted_truck.png" alt="AeroShield Retrofit 3D Concept Model" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,242,254,0.15); border: var(--border-glass);" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Module Detail Panel -->
+                <div class="module-detail-card" id="module-display">
+                    <div class="module-header-container">
+                        <span class="module-tag" id="detail-tag">CHOOSE UPGRADE</span>
+                        <h3 id="detail-title">Optimizing Heavy Vehicles</h3>
+                    </div>
+                    <p class="module-desc" id="detail-desc">Select any of the glowing hotspots on the blueprint above to see how we modify the cargo body and rear tailgate. You will get exact material specifications, technological descriptions, retrofit costs, and targeted outflow stop percentages.</p>
+                    
+                    <div class="module-specs-grid" id="detail-specs-grid" style="display: none;">
+                        <div class="spec-item">
+                            <span class="spec-label"><i class="fa-solid fa-cubes"></i> Materials Needed</span>
+                            <span class="spec-value" id="detail-materials">--</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label"><i class="fa-solid fa-shield-halved"></i> Outflow Containment</span>
+                            <span class="spec-value highlight-green" id="detail-efficiency">--</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label"><i class="fa-solid fa-indian-rupee-sign"></i> Retrofit Unit Cost</span>
+                            <span class="spec-value" id="detail-cost">--</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label"><i class="fa-solid fa-gears"></i> Core Technology</span>
+                            <span class="spec-value" id="detail-tech">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Environmental & Economic Simulator -->
+            <section class="dashboard-panel simulator-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-sliders icon-accent"></i>
+                    <h2>Raipur-Bhilai Corridor Simulator</h2>
+                </div>
+                
+                <div class="simulator-controls">
+                    <!-- Control 1: Fleet Adoption -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>Fleet Upgrade Adoption</span>
+                            <span class="control-readout" id="readout-adoption">40%</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="slider-adoption" min="0" max="100" value="40" class="input-slider">
+                            <div class="slider-fill" id="fill-adoption"></div>
+                        </div>
+                        <p class="control-help">Percentage of bulk-haulage trucks retrofitted with AeroShield</p>
+                    </div>
+
+                    <!-- Control 2: Vehicle Speeds -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>Average Highway Speed</span>
+                            <span class="control-readout" id="readout-speed">60 km/h</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="slider-speed" min="40" max="80" step="5" value="60" class="input-slider">
+                            <div class="slider-fill" id="fill-speed"></div>
+                        </div>
+                        <p class="control-help">Higher transit speeds increase aerodynamic wind shear on cargo</p>
+                    </div>
+
+                    <!-- Control 3: Cargo Type -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>Cargo Material</span>
+                        </div>
+                        <div class="radio-card-grid">
+                            <label class="radio-card active" id="label-coal">
+                                <input type="radio" name="cargo-type" value="coal" checked>
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-cubes-stacked"></i>
+                                    <span class="radio-title">Coal / Slag</span>
+                                    <span class="radio-subtitle">Dry, Fugitive Dust</span>
+                                </span>
+                            </label>
+                            <label class="radio-card" id="label-ironore">
+                                <input type="radio" name="cargo-type" value="ironore">
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-mountain-rock"></i>
+                                    <span class="radio-title">Iron Ore</span>
+                                    <span class="radio-subtitle">Heavy & Abrasive</span>
+                                </span>
+                            </label>
+                            <label class="radio-card" id="label-cement">
+                                <input type="radio" name="cargo-type" value="cement">
+                                <span class="radio-content">
+                                    <i class="fa-solid fa-circle-nodes"></i>
+                                    <span class="radio-title">Cement / Ash</span>
+                                    <span class="radio-subtitle">Ultra-Fine PM2.5</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Control 4: Daily Truck Trips -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>Daily Active Bulk Trucks</span>
+                            <span class="control-readout" id="readout-trucks">15,000</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="slider-trucks" min="5000" max="25000" step="1000" value="15000" class="input-slider">
+                            <div class="slider-fill" id="fill-trucks"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Results -->
+                <div class="simulation-results-box">
+                    <div class="results-header">
+                        <h3>ESTIMATED BENEFIT FORECAST</h3>
+                    </div>
+                    
+                    <div class="results-grid">
+                        <div class="result-metric">
+                            <span class="metric-label">Dust Avoided Daily</span>
+                            <span class="metric-value highlight-green" id="sim-dust-prevented">--</span>
+                            <span class="metric-subtitle">Tons / Day kept out of atmosphere</span>
+                        </div>
+                        
+                        <div class="result-metric">
+                            <span class="metric-label">Corridor PM10 Reduction</span>
+                            <span class="metric-value highlight-blue" id="sim-aqi-reduction">--</span>
+                            <span class="metric-subtitle">Lower localized air pollution load</span>
+                        </div>
+
+                        <div class="result-metric">
+                            <span class="metric-label">Annual Saved Cargo Value</span>
+                            <span class="metric-value highlight-yellow" id="sim-financial-saved">--</span>
+                            <span class="metric-subtitle">Combined fleet savings from spillage</span>
+                        </div>
+
+                        <div class="result-metric">
+                            <span class="metric-label">Payback Period per Vehicle</span>
+                            <span class="metric-value" id="sim-payback">--</span>
+                            <span class="metric-subtitle">Break-even through saved cargo + fuel</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>AeroShield Heavy Cargo Dust Abatement Technology Framework • Developed for Raipur-Bhilai Industrial Zone (NH53)</p>
+            <p class="footer-meta">EPDM Rubber gaskets, 900 GSM PVC-coated High-Density Polyester, Aluminum-honeycomb electrostatic precipitating grids, Carbon-reinforced polymer wake fairings.</p>
+        </footer>
+
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
